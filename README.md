@@ -1,37 +1,38 @@
+[Uploading store-cpp-README.md…]()
 # Console Store (C++)
 
-متجر ملابس في الـ console: كتالوج، سلة، ودفع.
-مكتوب بـ **C++17** من غير أي مكتبات خارجية.
+A clothing store in the console: catalog, cart, and checkout.
+Written in **C++17** with no external libraries.
 
-## المميزات
+## Features
 
-- **الفلوس بالسنت** (`long long priceCents`) مش `float`، عشان مفيش أخطاء تقريب في الحسابات.
-- **السلة بتحفظ الـ id بس**: الاسم والسعر والمخزون بيتقروا دايمًا من الكتالوج، فمستحيل السلة يبقى فيها بيانات قديمة.
-- **قراءة أرقام صارمة**: المدخل لازم يكون رقم صحيح بالكامل، فـ `2abc` أو `2 5` بيترفضوا بدل ما يسيبوا بواقي في الـ input buffer.
-- **معالجة نهاية الإدخال** (`Ctrl+D` / `Ctrl+Z` / إدخال من ملف) من غير ما يعلّق.
-- التحقق من المخزون عند الإضافة للسلة وعند الدفع.
+- **Money in cents** (`long long priceCents`) instead of `float`, so there's no rounding error in the arithmetic.
+- **The cart stores only IDs**: name, price and stock are always read from the catalog, so the cart can never hold stale data.
+- **Strict number parsing**: the input has to be a complete integer, so `2abc` or `2 5` are rejected instead of leaving leftovers in the input buffer.
+- **End of input is handled** (`Ctrl+D` / `Ctrl+Z` / input piped from a file) without hanging.
+- Stock is checked both when adding to the cart and at checkout.
 
-## البناء والتشغيل
+## Build and run
 
 ```bash
 g++ -std=c++17 -Wall -Wextra -o store store.cpp
 ./store
 ```
 
-على Windows:
+On Windows:
 
 ```powershell
 g++ -std=c++17 -Wall -Wextra -o store.exe store.cpp
 .\store.exe
 ```
 
-عايز تغيّر العملة؟ غيّر سطر واحد في أول الملف:
+Want a different currency? Change one line at the top of the file:
 
 ```cpp
 constexpr const char* kCurrency = "$";
 ```
 
-## البنية
+## Structure
 
 ```
 store-cpp/
